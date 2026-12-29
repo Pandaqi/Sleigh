@@ -6,7 +6,7 @@ var arrow_dirs := [Vector3.RIGHT, Vector3(1,-1,0), Vector3.DOWN, Vector3(-1,-1,0
 
 @export var arrow_scene : PackedScene
 @export var arrow_container : Node2D
-@export var player_data : PlayerData
+@export var player_data : ObgPlayerData
 @export var map_data : MapData
 
 @export var timer : Timer
@@ -18,12 +18,12 @@ var flip_time_tracker := 0.0
 var rotation_time_tracker := 0.0
 
 func _ready() -> void:
-	Global.input.buttons_changed.connect(_on_buttons_changed)
+	OneButton.input.buttons_changed.connect(_on_buttons_changed)
 	start_timer()
 
 func start_timer() -> void:
 	timer.timeout.connect(flip_arrows_instant)
-	timer.wait_time = Global.config.arrow_flip_interval
+	timer.wait_time = OneButton.config.arrow_flip_interval
 	timer.start()
 
 func create(ui_container:CanvasLayer) -> void:
@@ -61,7 +61,7 @@ func _on_buttons_changed() -> void:
 	var num_players := player_data.count()
 	if num_players <= 0: return
 	
-	var players : Array[PlayerSystem] = player_data.players.duplicate()
+	var players : Array[ObgPlayerSystem] = player_data.players.duplicate()
 	players.shuffle()
 	
 	for p in players:
@@ -88,12 +88,12 @@ func determine_arrows_to_assign() -> Array[Arrow]:
 	
 	## 3D MODE ##
 	var arrow_order : Array[Arrow] = arrows
-	if Global.config.in_mode_3d():
+	if OneButton.config.in_mode_3d():
 		arrow_order = [rot_arrows[6], fl_arrows[0], rot_arrows[4], fl_arrows[1], rot_arrows[2], rot_arrows[0], rot_arrows[5], rot_arrows[1]]
 	
 	## 2D MODE ##
 	# No flipping arrows; more diagonal options
-	if Global.config.in_mode_2d():
+	if OneButton.config.in_mode_2d():
 		arrow_order = [rot_arrows[6], rot_arrows[0], rot_arrows[4], rot_arrows[2], rot_arrows[1], rot_arrows[3], rot_arrows[7], rot_arrows[5]]
 	
 	var arrows_relevant : Array[Arrow] = []
@@ -118,18 +118,18 @@ func get_flipping_arrows() -> Array[Arrow]:
 
 func rotate_arrows(delta: float) -> void:
 	# rotation is simpler but only possible in 2D
-	var should_rotate := Global.config.in_mode_2d() and Global.config.arrow_rotate_on_mode_2d
+	var should_rotate := OneButton.config.in_mode_2d() and OneButton.config.arrow_rotate_on_mode_2d
 	if should_rotate:
-		rotate(delta * Global.config.arrow_rotate_speed * Global.config.arrow_speed_factor)
+		rotate(delta * OneButton.config.arrow_rotate_speed * OneButton.config.arrow_speed_factor)
 		return
 	
 	# "swaying" is the default
-	var speed := delta * Global.config.arrow_sway_speed * Global.config.arrow_speed_factor
+	var speed := delta * OneButton.config.arrow_sway_speed * OneButton.config.arrow_speed_factor
 	rotation_time_tracker += speed
-	set_rotation(Global.config.arrow_max_sway * sin(rotation_time_tracker) * 0.5 * PI)
+	set_rotation(OneButton.config.arrow_max_sway * sin(rotation_time_tracker) * 0.5 * PI)
 
 func flip_arrows(delta:float) -> void:
-	var speed := delta * Global.config.arrow_flip_speed * Global.config.arrow_speed_factor
+	var speed := delta * OneButton.config.arrow_flip_speed * OneButton.config.arrow_speed_factor
 	flip_time_tracker += speed
 
 func is_flipped() -> bool:

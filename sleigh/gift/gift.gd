@@ -44,7 +44,7 @@ static func get_gift_color_for_type(tp:Type) -> Color:
 	return Color.PURPLE
 
 func _ready() -> void:
-	mass = Global.config.gift_mass
+	mass = OneButton.config.gift_mass
 	change_state(Condition.FREE)
 
 func set_size(s:float) -> void:
@@ -79,15 +79,15 @@ func change_state(s:Condition) -> void:
 	state_changed.emit(state)
 
 func _on_grabbed() -> void:
-	Global.tween.play_popup_tween(visuals)
-	audio_positive.pitch_scale = AudioManager.get_pitch_shift_semitones()
+	OneButton.tween.play_popup_tween(visuals)
+	audio_positive.pitch_scale = ObgAudioManager.get_pitch_shift_semitones()
 	audio_positive.play()
 
 func kill(_good := false) -> void:
 	col_shape.set_deferred("enabled", false)
 	map_data.gifts.erase(self)
 	
-	var tw : Tween = Global.tween.play_popup_tween(visuals)
+	var tw : Tween = OneButton.tween.play_popup_tween(visuals)
 	await tw
 	
 	queue_free()
