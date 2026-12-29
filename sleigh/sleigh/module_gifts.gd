@@ -13,9 +13,9 @@ signal delivered(g:Gift)
 signal all_delivered()
 
 func _ready() -> void:
-	var gift_mass := OneButton.config.gift_mass
+	var gift_mass := Global.config.gift_mass
 	var gravity := 9.8
-	var lift_force := OneButton.config.sleigh_lift_force
+	var lift_force := Global.config.sleigh_lift_force
 	max_gifts_allowed = floori(lift_force/gravity/gift_mass)
 
 func get_all() -> Array[Gift]:
@@ -36,7 +36,7 @@ func collect_gift(g:Gift) -> void:
 	g._on_grabbed()
 
 func deliver_gifts(arr:Array[Gift]) -> void:
-	audio_delivery.pitch_scale = ObgAudioManager.get_pitch_shift_semitones()
+	audio_delivery.pitch_scale = AudioManager.get_pitch_shift_semitones()
 	audio_delivery.play()
 	
 	num_delivered += arr.size()

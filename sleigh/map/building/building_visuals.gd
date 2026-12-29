@@ -87,5 +87,5 @@ func generate_interior(size:Vector3) -> void:
 
 func _on_collided() -> void:
 	for part in parts:
-		OneButton.tween.play_popup_tween(part)
-		OneButton.tween.play_rotate_tween(part, randf_range(0.1, 0.3))
+		Global.tween.play_popup_tween(part)
+		Global.tween.play_rotate_tween(part, randf_range(0.1, 0.3))

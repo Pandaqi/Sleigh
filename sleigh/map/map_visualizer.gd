@@ -48,7 +48,7 @@ func visualize(g:MapGenerator) -> void:
 	
 	# the gifts
 	map_data.gifts_to_deliver = g.count_gifts()
-	var gift_size := OneButton.config.gift_size
+	var gift_size := Global.config.gift_size
 	for i in range(g.count_gifts()):
 		var gift : Gift = gift_scene.instantiate()
 		var raw_pos := g.gift_positions[i] - map_half_size

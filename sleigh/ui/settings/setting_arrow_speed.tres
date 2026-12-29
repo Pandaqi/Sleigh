@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="ObgSetting" load_steps=2 format=3 uid="uid://bn125yo88bnk7"]
+[gd_resource type="Resource" script_class="Setting" load_steps=2 format=3 uid="uid://bn125yo88bnk7"]
 
-[ext_resource type="Script" uid="uid://cu5ytdnryre03" path="res://one-button-framework/settings/setting.gd" id="1_ec4g2"]
+[ext_resource type="Script" uid="uid://cu5ytdnryre03" path="res://pq-obg/settings/setting.gd" id="1_ec4g2"]
 
 [resource]
 script = ExtResource("1_ec4g2")

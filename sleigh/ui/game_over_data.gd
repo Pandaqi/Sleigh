@@ -1,4 +1,4 @@
-extends ObgGameOverData
+extends GameOverData
 class_name GameOverDataCustom
 
 var game_over_good := false

@@ -4,7 +4,7 @@ class_name ModuleArrows
 var arrows : Array[Arrow]
 
 @export var player : Player
-@export var module_input : ObgModuleInput
+@export var module_input : ModuleInput
 
 func _ready() -> void:
 	module_input.pressed.connect(_on_pressed)

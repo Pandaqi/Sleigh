@@ -8,12 +8,12 @@ class_name ModuleMover
 @export var arrows : Arrows
 var ui_container : UI
 
-var move_force := OneButton.config.sleigh_move_force
-var lift_force := OneButton.config.sleigh_lift_force
+var move_force := Global.config.sleigh_move_force
+var lift_force := Global.config.sleigh_lift_force
 
 func _ready() -> void:
-	body.mass = OneButton.config.sleigh_mass
-	body.linear_damp = OneButton.config.sleigh_damping
+	body.mass = Global.config.sleigh_mass
+	body.linear_damp = Global.config.sleigh_damping
 	arrows.create(ui_container)
 
 func _physics_process(_delta: float) -> void:
@@ -31,7 +31,7 @@ func move(vec:Vector3) -> void:
 	var speed := vel.length()
 	if speed > 0.5 and not audio_bells.playing:
 		audio_bells.volume_db = lerpf(-9, 0, clamp(speed / 10.0, 0.0, 1.0))
-		audio_bells.pitch_scale = ObgAudioManager.get_pitch_shift_semitones()
+		audio_bells.pitch_scale = AudioManager.get_pitch_shift_semitones()
 		audio_bells.play()
 
 func debug_move() -> void:

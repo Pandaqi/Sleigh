@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="ObgSettingTab" load_steps=5 format=3 uid="uid://caqj2vd4wt7wk"]
+[gd_resource type="Resource" script_class="SettingTab" load_steps=5 format=3 uid="uid://caqj2vd4wt7wk"]
 
-[ext_resource type="Script" uid="uid://c7uqyg8sqnc02" path="res://one-button-framework/settings/setting_group.gd" id="1_g5j8q"]
-[ext_resource type="Script" uid="uid://bk8734ulnri1t" path="res://one-button-framework/settings/setting_tab.gd" id="2_4ytsv"]
+[ext_resource type="Script" uid="uid://c7uqyg8sqnc02" path="res://pq-obg/settings/setting_group.gd" id="1_g5j8q"]
+[ext_resource type="Script" uid="uid://bk8734ulnri1t" path="res://pq-obg/settings/setting_tab.gd" id="2_4ytsv"]
 [ext_resource type="Resource" uid="uid://ch6fbk5gkjyge" path="res://sleigh/ui/settings/group_map.tres" id="2_vofip"]
 [ext_resource type="Resource" uid="uid://bwiko8w3s1xqh" path="res://sleigh/ui/settings/group_sleigh.tres" id="3_o7nne"]
 

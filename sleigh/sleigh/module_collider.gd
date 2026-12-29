@@ -8,7 +8,7 @@ class_name ModuleCollider
 signal collided(b:Building)
 
 func _ready() -> void:
-	timer.wait_time = OneButton.config.collision_shield_duration
+	timer.wait_time = Global.config.collision_shield_duration
 	call_deferred("prepare_body")
 
 func prepare_body() -> void:
@@ -29,5 +29,5 @@ func _on_hit_building(b:Building) -> void:
 	print("Hit building!", b)
 	collided.emit(b)
 	timer.start()
-	audio_bounce.pitch_scale = ObgAudioManager.get_pitch_shift_semitones()
+	audio_bounce.pitch_scale = AudioManager.get_pitch_shift_semitones()
 	audio_bounce.play()

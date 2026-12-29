@@ -3,7 +3,7 @@ class_name UI
 
 @export var score : Score
 @export var map_data : MapData
-@export var game_over_menu : ObgGameOverMenu
+@export var game_over_menu : GameOverMenu
 @export var audio_victory : AudioStreamPlayer
 @export var audio_loss : AudioStreamPlayer
 
@@ -36,10 +36,10 @@ func _ready() -> void:
 	_on_health_changed(1.0)
 	_on_score_changed(0.0)
 	
-	mode_label.set_text("3D" if OneButton.config.in_mode_3d() else "2D")
+	mode_label.set_text("3D" if Global.config.in_mode_3d() else "2D")
 
 func update_visibility_for_mode() -> void:
-	var is_3d := OneButton.config.in_mode_3d()
+	var is_3d := Global.config.in_mode_3d()
 	background_node.set_visible(is_3d)
 	minimap_node.set_visible(is_3d)
 	health_node.set_visible(is_3d)
@@ -63,7 +63,7 @@ func _on_health_changed(h:float) -> void:
 	health_progress.value = health
 
 func _on_score_changed(s:float) -> void:
-	var max_score_displayed := 9999 if OneButton.config.in_mode_2d() else 99
+	var max_score_displayed := 9999 if Global.config.in_mode_2d() else 99
 	var score_safe := clampi(floori(s), 0, max_score_displayed)
 	score_label.set_text(str(score_safe))
 	score_progress.value = get_progress_to_objective_ratio() * 100.0
@@ -83,7 +83,7 @@ func goto_game_over(good := false) -> void:
 	if good: audio_victory.play()
 	else: audio_loss.play()
 	
-	var win_bonus := OneButton.config.score_bonus_win if good else 0.0
+	var win_bonus := Global.config.score_bonus_win if good else 0.0
 	var final_score := ceili(score.score + win_bonus)
 	
 	game_over_data.game_over_good = good
