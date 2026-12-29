@@ -23,7 +23,6 @@ const FONT_TYPE_CONFIG_KEYS : Dictionary[FontType, String] = {
 var system_font : SystemFont
 
 func _ready() -> void:
-	ProjectSettings.set_setting("gui/theme/custom", Global.config_system.theme)
 	
 	cache_system_font()
 	refresh()
