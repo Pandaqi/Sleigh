@@ -25,5 +25,5 @@ func _on_health_changed(_h:float) -> void:
 	anim_player.play("damage")
 
 func _on_collided(b:Building) -> void:
-	Global.tween.play_popup_tween(sprite)
+	OneButton.tween.play_popup_tween(sprite)
 	b._on_collided()

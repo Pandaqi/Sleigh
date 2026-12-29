@@ -2,12 +2,12 @@ extends Node3D
 class_name MapGenerator
 
 var map_size : Vector2i
-var num_buildings := Global.config.num_buildings
+var num_buildings := OneButton.config.num_buildings
 var building_positions : Array[Vector2i] = []
 var building_sizes : Array[Vector3] = []
 var building_types : Array[Gift.Type] = []
 
-var num_gifts_factor := Global.config.num_gifts_factor
+var num_gifts_factor := OneButton.config.num_gifts_factor
 var gift_positions : Array[Vector3] = []
 var gift_types : Array[Gift.Type] = []
 
@@ -20,11 +20,11 @@ func generate() -> void:
 	num_attempts += 1
 	failed = false
 	
-	map_size = Vector2i(Global.config.map_size_base * Global.config.map_size_factor)
+	map_size = Vector2i(OneButton.config.map_size_base * OneButton.config.map_size_factor)
 	
 	# in 2D, the city is flat and we should ensure all buildings are just on one line
-	if Global.config.in_mode_2d():
-		map_size.x = roundi(map_size.x * Global.config.map_size_scale_2d)
+	if OneButton.config.in_mode_2d():
+		map_size.x = roundi(map_size.x * OneButton.config.map_size_scale_2d)
 		map_size.y = 1
 		num_buildings = mini(num_buildings, map_size.x)
 	
@@ -57,7 +57,7 @@ func generate() -> void:
 		
 		# now make the buildings higher at the back (generally)
 		var height := get_height_from_ratio(grid.get_front_back_ratio(pos))
-		if Global.config.in_mode_2d(): height = get_random_height()
+		if OneButton.config.in_mode_2d(): height = get_random_height()
 		size.y = height
 		
 		# add all this to the array
@@ -86,7 +86,7 @@ func generate() -> void:
 	var positions_possible_gifts := grid.get_all_cells_for_content(GridCell.ContentType.GIFT)
 	
 	# in 2D mode, we just allow gifts anywhere, and place them ABOVE buildings if needed => looks better + otherwise we have too little space
-	if Global.config.in_mode_2d():
+	if OneButton.config.in_mode_2d():
 		positions_possible_gifts = grid.get_cells()
 	
 	positions_possible_gifts.shuffle()
@@ -110,16 +110,16 @@ func get_size() -> Vector2i:
 	return map_size
 
 func get_bounds() -> Vector3:
-	return Vector3(map_size.x, Global.config.building_height_max, map_size.y)
+	return Vector3(map_size.x, OneButton.config.building_height_max, map_size.y)
 
 func get_height_from_ratio(ratio:float) -> float:
-	return ceilf(lerpf(Global.config.building_height_min, Global.config.building_height_max, ratio))
+	return ceilf(lerpf(OneButton.config.building_height_min, OneButton.config.building_height_max, ratio))
 
 func get_random_building_size() -> Vector3:
 	var x : float = randi_range(1,3)
 	var y : float = get_random_height()
 	var z : float = randi_range(1,3)
-	if Global.config.in_mode_2d(): z = 1
+	if OneButton.config.in_mode_2d(): z = 1
 	return Vector3(x, y, z)
 
 func count_buildings() -> int:

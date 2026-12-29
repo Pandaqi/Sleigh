@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://cl6irfet6cfe2"]
 
 [ext_resource type="Script" uid="uid://hohncdl36xuk" path="res://sleigh/player/player.gd" id="1_teowl"]
-[ext_resource type="Script" uid="uid://cbh8pskekcq4r" path="res://pq-obg/input/module_input.gd" id="2_404ue"]
+[ext_resource type="Script" uid="uid://cbh8pskekcq4r" path="res://one-button-framework/core/input/module_input.gd" id="2_404ue"]
 [ext_resource type="Script" uid="uid://d4chto4chxfgq" path="res://sleigh/player/module_arrows.gd" id="3_otgld"]
 
 [node name="Player" type="Node" unique_id=1978620066 node_paths=PackedStringArray("module_arrows", "module_input")]
