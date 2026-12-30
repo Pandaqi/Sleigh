@@ -2,7 +2,6 @@ extends ObgGameOverData
 class_name GameOverDataCustom
 
 var game_over_good := false
-var score : int = 0
 var time_played : int = 0
 var gifts_delivered : int = 0
 
