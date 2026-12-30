@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://c3mew7u5cevle"]
+[gd_scene load_steps=8 format=3 uid="uid://c3mew7u5cevle"]
 
 [ext_resource type="Script" uid="uid://c51fddt4uf8oa" path="res://one-button-framework/core/state/state.gd" id="1_t3kc4"]
 [ext_resource type="Resource" uid="uid://bhlcvxr17vu2o" path="res://one-button-framework/core/state/state_data.tres" id="2_pnxkm"]
@@ -6,15 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://ddcriby0xa2bw" path="res://one-button-framework/screens/pause/pause_menu.tscn" id="4_mwql8"]
 [ext_resource type="Script" uid="uid://0cruceeytcjc" path="res://one-button-framework/screens/tutorial/tutorial.gd" id="5_ttvql"]
 [ext_resource type="Theme" uid="uid://ba2lixeo4d30y" path="res://one-button-framework/theme/default_theme.tres" id="7_q42ym"]
-[ext_resource type="PackedScene" uid="uid://bm52gxys3unnf" path="res://one-button-framework/screens/game_over/game_over_menu/game_over_menu.tscn" id="8_q42ym"]
 [ext_resource type="Script" uid="uid://cua7u6fes6yxk" path="res://one-button-framework/parts/touch/touch_areas.gd" id="8_ttvql"]
 
-[node name="State" type="CanvasLayer" unique_id=1145839826 node_paths=PackedStringArray("game_over_menu", "pause_menu", "tutorial", "touch_areas")]
+[node name="State" type="CanvasLayer" unique_id=1145839826 node_paths=PackedStringArray("pause_menu", "tutorial", "touch_areas")]
 layer = 8
 script = ExtResource("1_t3kc4")
 state_data = ExtResource("2_pnxkm")
 player_data = ExtResource("3_q42ym")
-game_over_menu = NodePath("GameOverMenu")
 pause_menu = NodePath("PauseMenu")
 tutorial = NodePath("Tutorial")
 touch_areas = NodePath("TouchAreas")
@@ -22,7 +20,7 @@ metadata/_custom_type_script = "uid://c51fddt4uf8oa"
 
 [node name="PauseMenu" parent="." unique_id=1738070768 instance=ExtResource("4_mwql8")]
 
-[node name="Tutorial" type="Control" parent="." unique_id=185661830 node_paths=PackedStringArray("container", "box_container", "timer")]
+[node name="Tutorial" type="Control" parent="." unique_id=185661830 node_paths=PackedStringArray("container")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 8
@@ -34,24 +32,22 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("5_ttvql")
-container = NodePath(".")
-box_container = NodePath("BoxContainer")
-timer = NodePath("Timer")
+container = NodePath("HBoxContainer")
 
-[node name="Timer" type="Timer" parent="Tutorial" unique_id=1429294532]
-one_shot = true
-
-[node name="BoxContainer" type="BoxContainer" parent="Tutorial" unique_id=1115215729]
+[node name="HBoxContainer" type="HBoxContainer" parent="Tutorial" unique_id=674604034]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-alignment = 1
 
 [node name="TouchAreas" type="Control" parent="." unique_id=2067382508 node_paths=PackedStringArray("area_container")]
 layout_mode = 3
@@ -66,7 +62,3 @@ mouse_filter = 2
 theme = ExtResource("7_q42ym")
 script = ExtResource("8_ttvql")
 area_container = NodePath(".")
-
-[node name="GameOverMenu" parent="." unique_id=721452580 instance=ExtResource("8_q42ym")]
-
-[node name="Container" type="Node2D" parent="." unique_id=1127605152]

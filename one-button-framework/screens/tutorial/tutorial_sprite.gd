@@ -2,7 +2,6 @@ extends Control
 class_name ObgTutorialSprite 
 
 var stage : ObgTutorialStage
-var active := false
 
 @export var texture_background : TextureRect
 @export var texture_content : TextureRect
@@ -15,12 +14,7 @@ var active := false
 @export var margin_container : MarginContainer
 @export var margin_container_texture : MarginContainer
 
-@export var panel_size := Vector2(412, 412)
-
-@export var audio_player : AudioStreamPlayer
 @export var timer : Timer
-
-var tween_dur_bounds := Vector2(0.5, 0.66)
 
 var backgrounds : Dictionary[ObgTutorialStage.Type, AtlasTexture] = {
 	ObgTutorialStage.Type.OBJECTIVE: preload("res://one-button-framework/screens/tutorial/textures/tutorial_bg_objective.tres"),
@@ -54,7 +48,7 @@ func set_stage(s:ObgTutorialStage) -> void:
 	label_content.add_theme_font_size_override("font_size", OneButton.config_system.tutorial_content_font_size)
 	label_content.set_text("This is an empty tutorial screen.")
 	if stage.content:
-		label_content.set_text(get_content_sanitized())
+		label_content.set_text(stage.content)
 	
 	texture_background.texture = backgrounds[stage.type]
 	
@@ -66,22 +60,29 @@ func set_stage(s:ObgTutorialStage) -> void:
 	
 	hide()
 
-func get_content_sanitized() -> String:
-	return stage.content.strip_edges(true, true)
-
 func refresh_size(factor:float) -> void:
-	custom_minimum_size = panel_size
-	pivot_offset_ratio = Vector2(0.5, 0.5)
-	scale = Vector2.ONE * factor
+	# @NOTE: the base size for all these values is 256,256---but that doesn't matter here now
+	label_heading_icon.custom_minimum_size.x = factor * 48.0
+	heading_hbox.add_theme_constant_override("separation", int(factor * 24.0))
+	heading_hbox.custom_minimum_size.y = factor * 42.0
+	
+	# the container that has the whole thing
+	var m : int = int(factor * 8.0)
+	margin_container.add_theme_constant_override("margin_left", m)
+	margin_container.add_theme_constant_override("margin_right", m)
+	margin_container.add_theme_constant_override("margin_top", m)
+	margin_container.add_theme_constant_override("margin_bottom", int((20/8.0) * m))
+	
+	# the container that has the tutorial texture
+	var mt : int = int(factor * 16.0)
+	margin_container_texture.add_theme_constant_override("margin_left", mt)
+	margin_container_texture.add_theme_constant_override("margin_right", mt)
+	margin_container_texture.add_theme_constant_override("margin_top", mt)
+	margin_container_texture.add_theme_constant_override("margin_bottom", mt)
 
 func appear() -> void:
 	show()
-	active = true
-	ObgTweenManager.play_fadein_tween(self, tween_dur_bounds)
-	
-	if stage.audio:
-		audio_player.stream = stage.audio
-		audio_player.play()
+	OneButton.tween.play_fadein_tween(self, 0.66)
 	
 	timer.stop()
 	timer.wait_time = OneButton.config_system.tutorial_delay_remove
@@ -89,19 +90,7 @@ func appear() -> void:
 	if should_remove:
 		timer.start()
 
-func disappear() -> void:
-	hide()
-	active = false
-	
-	if audio_player.is_playing(): audio_player.stop()
-	timer.stop()
-
-func is_active() -> bool:
-	return active
-
 func _on_timer_timeout() -> void:
-	if not is_active(): return
-	
-	var tw := ObgTweenManager.play_fadeout_tween(self, tween_dur_bounds)
+	var tw := OneButton.tween.play_fadeout_tween(self, 0.66)
 	await tw.finished
 	hide()

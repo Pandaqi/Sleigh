@@ -9,7 +9,7 @@ enum ButtonRemovalType
 
 var keyboard_buttons := []
 const mouse_buttons := [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE]
-const gamepad_buttons := [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_X, JOY_BUTTON_Y]
+const gamepad_buttons := [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_Y, JOY_BUTTON_X]
 
 var buttons : Array[ObgInputButton] = []
 var buttons_available_all : Array[ObgInputButton] = []
@@ -24,10 +24,6 @@ var open_to_input := false
 signal button_added(btn:ObgInputButton)
 signal button_removed(btn:ObgInputButton)
 signal buttons_changed()
-## A mouse button pressed or released in the game area. Clicks on UI never get here.
-signal mouse_input(ev:InputEventMouseButton)
-
-var _mouse_in_game := {} # button index => its press was in the game area
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS # input management should not be locked when paused
@@ -77,13 +73,6 @@ func add_shared_buttons() -> void:
 	InputMap.add_action("ui_forward")
 	InputMap.action_add_event("ui_forward", ev_keyboard)
 	InputMap.action_add_event("ui_forward", ev_gamepad)
-	
-	# for some reason, Godot does not map the A controller key to ui_accept by default anymore; so add it ourselves!
-	var ev_gamepad_accept := InputEventJoypadButton.new()
-	ev_gamepad.button_index = JOY_BUTTON_A
-	ev_gamepad.device = 0
-	
-	InputMap.action_add_event("ui_accept", ev_gamepad_accept)
 
 func generate_all_buttons() -> void:
 	# KEYBOARD
@@ -115,7 +104,6 @@ func register_button(btn:ObgInputButton) -> void:
 	btn.add_to_input_map()
 	buttons.append(btn)
 
-# @NOTE: There's basically never a reason to turn shuffle off. It only lead to bugs/confusion in the past. Take this argument away?
 func refresh_button_selection(shuffle = true) -> void:
 	buttons_available = {}
 	
@@ -141,14 +129,10 @@ func refresh_button_selection(shuffle = true) -> void:
 		var unconnected_gamepad := btn.type == ObgInputButton.InputType.GAMEPAD and btn.device >= num_connected_gamepads
 		if unconnected_gamepad: continue
 		
-		var is_gamepad_accept_button := (btn.type == ObgInputButton.InputType.GAMEPAD and btn.device == 0 and btn.key == JOY_BUTTON_A)
-		var gamepad_accept_bad : bool = is_gamepad_accept_button and (not OneButton.config_system.input_allow_gamepad_accept_button)
-		if gamepad_accept_bad: continue
-		
 		var touch_impossible := btn.type == ObgInputButton.InputType.TOUCH and not has_touch_capability
 		if touch_impossible: continue
 		
-		var left_mouse_bad : bool = btn.type == ObgInputButton.InputType.MOUSE and btn.key == MOUSE_BUTTON_LEFT and (not OneButton.config_system.input_allow_left_mouse_button)
+		var left_mouse_bad : bool = btn.key == MOUSE_BUTTON_LEFT and (not OneButton.config_system.input_allow_left_mouse_button)
 		if left_mouse_bad: continue
 		
 		if not (btn.type in buttons_available): buttons_available[tp] = []
@@ -166,18 +150,14 @@ func refresh_button_selection(shuffle = true) -> void:
 		for elem in buttons_available[key]:
 			buttons_available_all.append(elem)
 	
-	# finally, forget whatever state we had before and open them all to be used
-	for btn in buttons_available_all:
-		btn.unlock()
-	
 	_on_buttons_changed()
 
 func _on_buttons_changed() -> void:
 	await get_tree().process_frame
 	buttons_changed.emit()
 
-func _on_gamepad_change(_device:int, _connected:bool) -> void:
-	refresh_button_selection()
+func _on_gamepad_change() -> void:
+	refresh_button_selection(false)
 
 func get_removal_time() -> float:
 	return OneButton.config_system.input_logout_hold_duration
@@ -215,7 +195,6 @@ func give_back_button(btn:ObgInputButton) -> void:
 	var btn_already_given_back := is_button_grabbable(btn)
 	if btn_already_given_back: return
 	
-	btn.lock()
 	buttons_used.erase(btn)
 	buttons_available[btn.type].append(btn)
 	_on_buttons_changed()
@@ -236,60 +215,26 @@ func clear() -> void:
 	refresh_button_selection()
 
 func _unhandled_input(ev:InputEvent) -> void:
-	if ev is InputEventMouseButton: return # see _input
 	check_new_login(ev)
-
-## Mouse buttons are read before the UI is, so a full-screen background can't swallow them,
-## and a click on a UI control is told apart from a click in the game.
-func _input(ev:InputEvent) -> void:
-	if not ev is InputEventMouseButton: return
-	if ev.device == InputEvent.DEVICE_ID_EMULATION: return # a touch, which has its own buttons
-	if ev.pressed:
-		if is_over_ui(ev.position): return
-		_mouse_in_game[ev.button_index] = true
-	elif not _mouse_in_game.erase(ev.button_index):
-		return
-	check_new_login(ev)
-	mouse_input.emit(ev)
-
-func is_over_ui(pos:Vector2) -> bool:
-	for control : Control in get_tree().root.find_children("*", "Control", true, false):
-		if control.mouse_filter == Control.MOUSE_FILTER_IGNORE or not control.is_visible_in_tree(): continue
-		var usable := control is BaseButton or control is Slider or control is ScrollBar or control is SpinBox \
-			or control is LineEdit or control is TextEdit or control is ItemList or control is Tree or control is TabBar \
-			or control.focus_mode == Control.FOCUS_ALL
-		if usable and Rect2(Vector2.ZERO, control.size).has_point(control.get_global_transform_with_canvas().affine_inverse() * pos):
-			return true
-	return false
 
 func check_new_login(ev:InputEvent) -> void:
 	if not open_to_input: return
 	if not OneButton.config_system.input_login_while_playing and not pause_mode: return
 	
 	# check for logging in
-	var login_on_release : bool = OneButton.config_system.input_check_login_on_released
 	for type in get_all_input_types():
 		var next_button := get_next_button(type)
 		if not next_button: continue
 		if type == ObgInputButton.InputType.TOUCH: continue
 		
 		var relevant_key := next_button.get_input_map_key()
-		var should_trigger := ev.is_action_released(relevant_key) if login_on_release else ev.is_action_pressed(relevant_key)
+		var should_trigger := ev.is_action_released(relevant_key) if  OneButton.config_system.input_check_login_on_released else ev.is_action_pressed(relevant_key)
 		if not should_trigger: continue
-		
-		# we protect buttons after logging out to prevent instantly logging in with the same button again
-		# such that NEXT TIME you press it, we DO continue and log you in
-		if login_on_release and next_button.is_locked():
-			next_button.unlock()
-			continue
 		
 		request_login(next_button)
 
 func is_full() -> bool:
 	return count() >= OneButton.config_system.input_max_players
-
-func has_enough_players() -> bool:
-	return count() >= OneButton.config_system.input_min_players_bound
 
 func count() -> int:
 	return buttons_used.size()

@@ -1,4 +1,4 @@
-class_name StateSystem extends CanvasLayer
+class_name ObgState extends CanvasLayer
 
 enum GameState
 {
@@ -12,19 +12,12 @@ enum GameState
 
 @export var start_game_immediately := false
 
-@export var game_over_goes_to_new_scene := false
-@export var game_over_data_default : ObgGameOverData
-@export var game_over_menu : ObgGameOverMenu
-
 @export var pause_menu : ObgPauseMenu
 @export var tutorial : ObgTutorial
 @export var touch_areas : Control
 
 var paused := false
 var state := GameState.PREGAME
-
-signal game_started()
-signal game_finished()
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -52,7 +45,6 @@ func set_paused(val:bool) -> void:
 	if no_change_needed: return
 	
 	paused = val
-	show()
 	pause_menu.set_enabled(paused)
 	tutorial.set_active(paused)
 	get_tree().paused = paused
@@ -65,15 +57,7 @@ func set_paused(val:bool) -> void:
 	OneButton.pause_mode_change.emit()
 
 func change_state(new_state:GameState) -> void:
-	if state == new_state: return
-	
 	state = new_state
-	
-	if new_state == GameState.GAME:
-		game_started.emit()
-	
-	if new_state == GameState.POSTGAME:
-		game_finished.emit()
 
 func _on_objective_registered() -> void:
 	var num_players := player_data.count()
@@ -84,16 +68,12 @@ func _on_objective_registered() -> void:
 	print("[State] All players finished; should go to game over")
 	goto_game_over()
 
-func goto_game_over(go := game_over_data_default) -> void:
-	if state != GameState.GAME: return
-	
+func goto_game_over() -> void:
 	change_state(GameState.POSTGAME)
-	
-	if game_over_goes_to_new_scene:
-		OneButton.goto_game_over()
-		return
-	
-	game_over_menu.activate(go)
+	get_tree().change_scene_to_file("res://one-button-framework/screens/game_over/game_over.tscn")
+
+func goto_main_menu() -> void:
+	get_tree().change_scene_to_file("res://one-button-framework/screens/menu/menu.tscn")
 
 func _unhandled_input(ev:InputEvent) -> void:
 	if not paused and ev.is_action_released("ui_backward"):
@@ -101,11 +81,11 @@ func _unhandled_input(ev:InputEvent) -> void:
 
 func _on_backward_pressed() -> void:
 	set_paused(false)
-	OneButton.goto_menu()
+	goto_main_menu()
 
 func _on_forward_pressed() -> void:
 	set_paused(false)
 
 func _on_restart_pressed() -> void:
 	set_paused(false)
-	OneButton.reload_game()
+	get_tree().reload_current_scene()

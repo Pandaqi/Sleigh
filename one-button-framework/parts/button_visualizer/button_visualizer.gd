@@ -2,8 +2,6 @@ extends Node2D
 class_name ObgButtonVisualizer 
 
 var button : ObgInputButton
-var size_base := 512.0
-var size : float
 
 const PAUSE_FRAME := 13
 const FRAMES : Dictionary[ObgInputButton.InputType, int] = {
@@ -32,11 +30,6 @@ const FRAMES : Dictionary[ObgInputButton.InputType, int] = {
 
 @export var tint_color_highlight := Color(1,0,0)
 @export var tint_color_bg := Color(1,1,1)
-
-func _ready() -> void:
-	var new_scale : Vector2 = Vector2.ONE * OneButton.config_system.button_visualizer_scale * OneButton.config_system.button_visualizer_scale_base
-	set_scale(new_scale)
-	size = size_base * new_scale.x
 
 func hide_all() -> void:
 	sprite_ui.hide()
@@ -71,8 +64,8 @@ func set_button(btn:ObgInputButton) -> void:
 	
 	var GAMEPAD_BUTTONS_TO_NODES : Dictionary[int,Node2D] = {
 		JOY_BUTTON_Y: gamepad_top,
-		JOY_BUTTON_A: gamepad_bottom,
-		JOY_BUTTON_B: gamepad_right,
+		JOY_BUTTON_A: gamepad_right,
+		JOY_BUTTON_B: gamepad_bottom,
 		JOY_BUTTON_X: gamepad_left
 	}
 	

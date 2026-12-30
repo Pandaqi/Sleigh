@@ -1,5 +1,5 @@
 extends Node
-class_name ObgModuleInput
+class_name ObgModuleInput 
 
 @onready var entity = get_parent()
 
@@ -16,26 +16,15 @@ var touch_area : ObgInputTouchArea
 @export var player_data : ObgPlayerData = preload("res://one-button-framework/core/players/player_data.tres")
 @export var num_button_visualizers := 1
 
-signal activated(mp:ObgModuleInput)
-
 signal pressed()
 signal released(time_held:float)
-signal quick_pressed()
-signal held(time_held:float)
-signal hold_started()
-signal hold_ended()
-
-signal visualizers_refreshed()
-
 signal removal_warning_started()
 signal removal_warning_ended()
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	OneButton.input.mouse_input.connect(_on_input)
 
 func activate(new_button:ObgInputButton) -> void:
-	# if we already had a button, give it back to start afresh
 	if button: OneButton.input.give_back_button(button)
 	
 	# if we're placing existing players, then we already grabbed their button 
@@ -61,8 +50,6 @@ func activate(new_button:ObgInputButton) -> void:
 	pressed.connect(holder.start_tracking)
 	released.connect(holder.stop_tracking)
 	holder.held.connect(_on_button_held)
-	holder.started.connect(_on_hold_started)
-	holder.ended.connect(_on_hold_ended)
 	add_child(holder)
 	
 	# the holder_logout is basically the inverse
@@ -70,8 +57,6 @@ func activate(new_button:ObgInputButton) -> void:
 	holder_logout = ObgInputHolder.new()
 	holder_logout.held.connect(_on_logout_button_held)
 	add_child(holder_logout)
-	
-	activated.emit(self)
 
 func deactivate() -> void:
 	OneButton.audio.play_player_change_sound()
@@ -99,32 +84,22 @@ func clear_button_visualizers() -> void:
 		bv.queue_free()
 	button_visualizers = []
 
-func count_visualizers() -> int:
-	return button_visualizers.size()
-
-func get_button_visualizer() -> ObgButtonVisualizer:
-	if count_visualizers() <= 0: return null
-	return button_visualizers[0]
-
 func add_button_visualizer() -> ObgButtonVisualizer:
 	var vis := create_button_visualizer()
 	button_visualizers.append(vis)
-	visualizers_refreshed.emit()
 	return vis
 
 func create_button_visualizer() -> ObgButtonVisualizer:
 	var node = OneButton.config_system.button_visualizer_scene.instantiate()
 	add_child(node)
-	node.set_tint(get_player_color())
+	node.set_tint(player_data.get_color_for(entity))
 	node.set_button(button)
+	
+	var s : Vector2 = Vector2.ONE * OneButton.config_system.button_visualizer_scale * OneButton.config_system.button_visualizer_scale_base
+	node.set_scale(s)
 	return node
 
 func _unhandled_input(ev:InputEvent) -> void:
-	if not ev is InputEventMouseButton: _on_input(ev)
-
-func _on_input(ev:InputEvent) -> void:
-	if not button: return
-	
 	var key := button.get_input_map_key()
 	if key == "": return
 	
@@ -142,19 +117,10 @@ func _on_pressed() -> void:
 func _on_released() -> void:
 	holder_logout.stop_tracking()
 	if get_tree().paused: return
-	
-	var time_held := holder.get_time_since_press()
-	if time_held < hold_time: quick_pressed.emit() 
-	released.emit(time_held)
+	released.emit(holder.get_time_since_press())
 
-func _on_button_held(time_held:float) -> void:
-	held.emit(time_held)
-
-func _on_hold_started() -> void:
-	hold_started.emit()
-
-func _on_hold_ended(time_held:float) -> void:
-	hold_ended.emit(time_held)
+func _on_button_held(_time_held:float) -> void:
+	pass #not using this anymore atm
 
 func _on_logout_button_held(time_held:float) -> void:
 	check_for_removal(time_held)
@@ -178,6 +144,3 @@ func check_for_removal(time_held:float) -> void:
 
 func get_player_index() -> int:
 	return OneButton.input.get_player_index(button)
-
-func get_player_color() -> Color:
-	return player_data.get_color_for(entity)

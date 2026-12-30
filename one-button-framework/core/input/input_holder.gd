@@ -14,11 +14,8 @@ func _init(d:float = 0.0) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	delay = d
 
-func _ready() -> void:
-	OneButton.input.mouse_input.connect(track_key_self)
-
 func _unhandled_input(ev:InputEvent) -> void:
-	if not ev is InputEventMouseButton: track_key_self(ev)
+	track_key_self(ev)
 
 ## Most likely, the holder is part of ModuleInput which tracks press/release for it already
 func track_key_self(ev:InputEvent) -> void:

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cgdjav32fnyi8"]
+[gd_scene load_steps=9 format=3 uid="uid://cgdjav32fnyi8"]
 
 [ext_resource type="Theme" uid="uid://ba2lixeo4d30y" path="res://one-button-framework/theme/default_theme.tres" id="1_axedv"]
 [ext_resource type="Script" uid="uid://pv457xnnplpy" path="res://one-button-framework/screens/menu/main_menu.gd" id="1_g206a"]
@@ -75,10 +75,7 @@ theme_override_constants/margin_bottom = 8
 [node name="LabelCredits" type="Label" parent="Main/MarginContainer" unique_id=89014253]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.81960785)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 4
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 14
 text = "Lalalalalal"
 
 [node name="Settings" type="CanvasLayer" parent="." unique_id=1838816528 node_paths=PackedStringArray("reset_btn", "close_btn")]
@@ -98,7 +95,7 @@ theme = ExtResource("1_axedv")
 layout_mode = 2
 
 [node name="TabContainer" type="TabContainer" parent="Settings/CenterContainer/VBoxContainer" unique_id=1374158172]
-custom_minimum_size = Vector2(1100, 700)
+custom_minimum_size = Vector2(720, 425)
 layout_mode = 2
 tab_alignment = 1
 
@@ -108,13 +105,15 @@ alignment = 1
 
 [node name="Reset" type="Button" parent="Settings/CenterContainer/VBoxContainer/HBoxContainer" unique_id=23072603]
 layout_mode = 2
-theme_override_constants/icon_max_width = 32
+theme_override_constants/icon_max_width = 24
+theme_override_font_sizes/font_size = 12
 text = "SETTINGS_RESET_ALL"
 icon = ExtResource("9_clq6r")
 
 [node name="Close" type="Button" parent="Settings/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1488494993]
 layout_mode = 2
-theme_override_constants/icon_max_width = 32
+theme_override_constants/icon_max_width = 24
+theme_override_font_sizes/font_size = 12
 text = "SETTINGS_CLOSE"
 icon = ExtResource("6_p2nwr")
 

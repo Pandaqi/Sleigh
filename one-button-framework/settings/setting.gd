@@ -104,11 +104,8 @@ func reset() -> void:
 	_on_value_changed(get_default())
 	force_update_control()
 
-func get_label_sanitized() -> String:
-	return label.strip_edges(true, true)
-
 func get_tooltip_key() -> String:
-	var id := get_label_sanitized() + "_TT"
+	var id := label + "_TT"
 	var is_translatable := tr(id) != id
 	if is_translatable: return id
 	return ""
@@ -159,7 +156,7 @@ func visualize() -> HBoxContainer:
 		control_node = cb
 		
 		cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		cb.set_text(get_label_sanitized())
+		cb.set_text(label)
 		cb.toggled.connect(_on_value_changed)
 	
 	if type == Type.RANGE or type == Type.RANGE_DISCRETE:
@@ -167,7 +164,6 @@ func visualize() -> HBoxContainer:
 		control_node = slider
 		
 		slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		slider.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		if min_value != -INF: slider.min_value = min_value
 		if max_value != INF: slider.max_value = max_value
 		
@@ -216,7 +212,7 @@ func create_value_node() -> Label:
 
 func create_label_node() -> Label:
 	label_node = Label.new()
-	label_node.set_text(get_label_sanitized())
+	label_node.set_text(label)
 	label_node.custom_minimum_size = Vector2(348, 0)
 	label_node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return label_node
@@ -241,7 +237,6 @@ func set_default(v:Variant) -> void:
 	default = convert_variant_value_to_string(v)
 
 func force_update_control() -> void:
-	control_node.set_meta("forced_update", true)
 	if (control_node is CheckBox) or (control_node is CheckButton):
 		control_node.button_pressed = value
 	if control_node is HSlider:
@@ -251,7 +246,6 @@ func force_update_control() -> void:
 		control_node.select(options.find(value))
 	if control_node is ColorPickerButton:
 		control_node.color = Color(value)
-	control_node.set_meta("forced_update", false)
 
 ## Returns true if the current setting's value is equal to its default
 func is_value_default() -> bool:

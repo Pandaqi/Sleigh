@@ -17,8 +17,8 @@ func _ready() -> void:
 	show_credits()
 
 func show_credits() -> void:
-	var string := "{game_name} · v{version} · {author}© · One Button Game".format({
-		"game_name": OneButton.config_system.game_name,
+	var string := "{game_id} · v{version} · {author}© · One Button Game".format({
+		"game_id": OneButton.config_system.game_id,
 		"version": OneButton.config_system.game_version,
 		"author": OneButton.config_system.game_author
 	})
@@ -37,7 +37,7 @@ func release_focus() -> void:
 		child.release_focus()
 
 func _on_play_pressed() -> void:
-	OneButton.goto_game()
+	get_tree().change_scene_to_file("res://" + OneButton.config_system.game_scene)
 
 func _on_settings_pressed() -> void:
 	set_visible(false)

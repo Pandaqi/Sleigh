@@ -37,12 +37,6 @@ const CONTROL_PRESETS : Dictionary[Anchor, Control.LayoutPreset] = {
 static func get_control_preset(a:Anchor) -> Control.LayoutPreset:
 	return CONTROL_PRESETS[a]
 
-static func set_control_node_with_offset(c:Control, a:Anchor) -> void:
-	c.set_anchors_and_offsets_preset(get_control_preset(a), Control.PRESET_MODE_MINSIZE)
-
-static func needs_vertical_box(a:Anchor) -> bool:
-	return [Anchor.LEFT, Anchor.RIGHT].has(a)
-
 func _init(a:Anchor, s := Vector2(128,128), sc := 1.0, m := Vector2.ZERO) -> void:
 	anchor = a
 	element_size = s
