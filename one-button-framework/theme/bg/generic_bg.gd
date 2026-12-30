@@ -6,8 +6,13 @@ extends CanvasLayer
 
 func _ready() -> void:
 	color_rect.color = OneButton.config_system.bg_color
+	
 	if OneButton.config_system.bg_image:
 		bg_image.texture = OneButton.config_system.bg_image
+	
+	if OneButton.config_system.bg_scene:
+		var file_path := "res://" + OneButton.config_system.bg_scene
+		add_child(load(file_path).instantiate())
 	
 	get_tree().get_root().size_changed.connect(refresh)
 	refresh()
