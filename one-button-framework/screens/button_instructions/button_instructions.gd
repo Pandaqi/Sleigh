@@ -7,7 +7,7 @@ var instructions : Array[ObgButtonInstruction] = []
 var instructions_by_type : Dictionary[ObgInputButton.InputType,ObgButtonInstruction] = {}
 @export var root_container : Control
 @export var margin_container : Control
-@export var instruction_container : HBoxContainer
+@export var instruction_container : BoxContainer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -15,17 +15,18 @@ func _ready() -> void:
 	create_instructions()
 	create_touch_area_layer()
 	OneButton.input.buttons_changed.connect(_on_buttons_changed)
-	update_anchor()
 	_on_buttons_changed()
 
 	OneButton.pause_mode_change.connect(_on_pause_changed)
 	_on_pause_changed()
+	
+	# if we call it immediately, then its parent is still busy setting up children and thus the calculated values might be wrong
+	call_deferred("update_anchor")
 
 func update_anchor() -> void:
 	var anchor := OneButton.config_system.button_instructions_anchor
-	var preset := ObgScreenAnchorTool.get_control_preset(anchor)
-	root_container.set_anchors_preset(preset, true)
-	# margin_container.set_anchors_preset(preset, true) # this one needs to be updated too, otherwise it will anchor correctly ... but put the contents off-screen half the time.
+	instruction_container.vertical = ObgScreenAnchorTool.needs_vertical_box(anchor)
+	ObgScreenAnchorTool.set_control_node_with_offset(root_container, anchor)
 
 func create_touch_area_layer() -> void:
 	var node := CanvasLayer.new()

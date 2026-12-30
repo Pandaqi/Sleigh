@@ -126,6 +126,14 @@ func refresh():
 	sb_normal.shadow_color = cfg.color_shadow
 	sb_normal.shadow_offset = cfg.shadow_offset
 	
+	var sb_disabled := StyleBoxFlat.new()
+	var disabled_color : Color = cfg.color_normal_bg.darkened(0.25)
+	disabled_color.a = 0.5
+	sb_disabled.bg_color = disabled_color 
+	sb_disabled.set_border_width_all(cfg.border_width)
+	sb_disabled.set_corner_radius_all(cfg.border_radius)
+	sb_disabled.set_content_margin_all(cfg.border_margin)
+	
 	var sb_focus := StyleBoxFlat.new()
 	sb_focus.bg_color = cfg.color_focus_bg
 	sb_focus.border_color = cfg.border_color_focus
@@ -169,11 +177,12 @@ func refresh():
 	#
 	th.set_font("font", "Button", cfg.font_heading)
 	if cfg.use_system_fonts: th.set_font("font", "Button", system_font)
-	th.set_font_size("font_size", "Button",cfg.button_font_size)
+	th.set_font_size("font_size", "Button", cfg.button_font_size)
 	th.set_stylebox("focus", "Button", sb_focus)
 	th.set_stylebox("hover", "Button", sb_hover)
 	th.set_stylebox("pressed", "Button", sb_hover)
 	th.set_stylebox("normal", "Button", sb_normal)
+	th.set_stylebox("disabled", "Button", sb_disabled)
 	
 	th.set_color("font_color", "Button", cfg.color_normal_text)
 	th.set_color("font_focus_color", "Button", cfg.color_focus_text)
@@ -207,6 +216,9 @@ func refresh():
 	th.set_color("font_hover_color", "CheckButton", cfg.color_normal_text)
 	th.set_color("font_pressed_color", "CheckButton", cfg.color_normal_text)
 	th.set_color("font_hover_pressed_color", "CheckButton", cfg.color_normal_text)
+	
+	th.set_icon("checked", "CheckButton", preload("res://one-button-framework/theme/theme/checked.png"))
+	th.set_icon("unchecked", "CheckButton", preload("res://one-button-framework/theme/theme/unchecked.png"))
 	
 	#
 	# Label
@@ -262,6 +274,9 @@ func refresh():
 	th.set_stylebox("grabber_area", "HSlider", sb_normal)
 	th.set_stylebox("grabber_area_highlight", "HSlider", sb_focus)
 	th.set_stylebox("slider", "HSlider", sb_hover)
+	th.set_icon("grabber", "HSlider", preload("res://one-button-framework/theme/theme/grabber-normal.png"))
+	th.set_icon("grabber_disabled", "HSlider", preload("res://one-button-framework/theme/theme/grabber-disabled.png"))
+	th.set_icon("grabber_highlight", "HSlider", preload("res://one-button-framework/theme/theme/grabber-highlight.png"))
 	
 	#
 	# MarginContainer

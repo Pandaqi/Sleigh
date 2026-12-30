@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://cg8edv702g8dd"]
+[gd_scene format=3 uid="uid://cg8edv702g8dd"]
 
 [ext_resource type="Script" uid="uid://b8i53c11hwwcx" path="res://one-button-framework/theme/bg/generic_bg.gd" id="1_nqx8i"]
 
@@ -93,7 +93,5 @@ color = Color(0.423529, 0.788235, 1, 1)
 [node name="Sprite2D" type="Sprite2D" parent="ImageContainer" unique_id=236736566]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1820799006]
-libraries = {
-&"": SubResource("AnimationLibrary_ggut3")
-}
+libraries/ = SubResource("AnimationLibrary_ggut3")
 autoplay = &"bg_slow_zoom"

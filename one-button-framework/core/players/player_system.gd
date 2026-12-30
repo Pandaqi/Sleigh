@@ -1,6 +1,7 @@
-extends Node
+extends Node2D
 class_name ObgPlayerSystem
 
 @export var module_input : ObgModuleInput
 
-signal killed()
+signal revived(p:ObgPlayerSystem)
+signal killed(p:ObgPlayerSystem)

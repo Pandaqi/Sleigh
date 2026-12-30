@@ -3,11 +3,12 @@ class_name ObgConfigSystemData
 
 @export_group("Game")
 @export var game_id : String = "game-id"
+@export var game_name : String = "Game Name"
 @export var game_version : String = "1.0.0"
 @export var game_author : String = "Tiamo Pastoor"
 @export var language_default := "en"
 @export var game_scene : String
-@export var fullscreen := true
+@export var fullscreen := false
 
 @export_group("Settings")
 # resources for SettingTabs to display
@@ -16,22 +17,25 @@ class_name ObgConfigSystemData
 
 @export_group("Audio")
 @export var volume_game := 1.0
-@export var volume_background := 0.6
-@export var volume_ui := 0.6
+@export var volume_background := 0.1
+@export var volume_ui := 0.25
 @export var audio_bg : Array[AudioStream] = []
 @export var audio_ui : AudioStream = preload("res://one-button-framework/audio/sfx/ui_click.mp3")
 @export var audio_player_change : AudioStream = preload("res://one-button-framework/audio/sfx/ui_click.mp3")
+@export var audio_game_win : AudioStream = preload("res://one-button-framework/audio/sfx/game-win.ogg")
+@export var audio_game_loss : AudioStream = preload("res://one-button-framework/audio/sfx/game-over.ogg")
 
 @export_group("Theme")
 @export var theme : Theme = preload("res://one-button-framework/theme/default_theme.tres")
 
-@export_subgroup("Background")
+@export_subgroup("(Menu) Background")
 @export var bg_color := Color.WHITE
 @export var bg_image : Texture2D
+@export var bg_scene := ""
 
 @export_subgroup("Fonts")
 @export var use_system_fonts := false
-@export var font_size : int = 16
+@export var font_size : int = 32
 @export var font_body_regular : FontFile
 @export var font_body_italic : FontFile
 @export var font_body_bold : FontFile
@@ -52,7 +56,7 @@ class_name ObgConfigSystemData
 @export var color_shadow := Color(0.0, 0.0, 0.0, 0.4)
 
 @export_subgroup("Shadows")
-@export var shadow_offset := Vector2(0,4)
+@export var shadow_offset := Vector2(0,6)
 @export var shadow_size_normal := 0.0
 @export var shadow_size_focus := 0.0
 @export var shadow_size_hover := 0.0
@@ -60,9 +64,9 @@ class_name ObgConfigSystemData
 
 @export_subgroup("Borders")
 @export var border_radius := 12
-@export var border_margin := 4
-@export var border_margin_panel := 10
-@export var border_width := 2
+@export var border_margin := 12
+@export var border_margin_panel := 16
+@export var border_width := 4
 @export var border_color_normal := Color.TRANSPARENT
 @export var border_color_focus := Color.TRANSPARENT
 @export var border_color_hover := Color.TRANSPARENT
@@ -70,14 +74,14 @@ class_name ObgConfigSystemData
 
 @export_subgroup("Labels")
 @export var label_color := Color.BLACK
-@export var label_font_size : int = 16
+@export var label_font_size : int = 32
 
 @export_subgroup("Buttons")
-@export var button_font_size : int = 32
+@export var button_font_size : int = 42
 
 @export_subgroup("Margins")
-@export var container_margin_default := 16
-@export var container_separation_default := 8
+@export var container_margin_default := 32
+@export var container_separation_default := 20
 
 @export_group("Input")
 @export_subgroup("Players")
@@ -93,14 +97,15 @@ class_name ObgConfigSystemData
 @export var input_max_gamepads := 4
 @export var input_max_touch := 4
 @export var input_allow_left_mouse_button := true
+@export var input_allow_gamepad_accept_button := false
 
 @export_subgroup("Touch")
-@export var touch_area_size := Vector2(128.0, 128.0)
+@export var touch_area_size := Vector2(192.0, 192.0)
 @export var touch_area_alpha := 0.4
 
 @export_subgroup("Login & Logout")
-@export var input_login_while_playing := true
-@export var input_logout_while_playing := true
+@export var input_login_while_playing := false
+@export var input_logout_while_playing := false
 @export var input_logout_hold_duration := 2.0 # ~seconds
 @export var allow_login_by_clicking_instruction := true
 @export var input_removal_type := ObgInputManager.ButtonRemovalType.HOLD_COND
@@ -143,23 +148,32 @@ class_name ObgConfigSystemData
 @export var tutorial_enabled := true
 @export var tutorials : Array[ObgTutorialStage] = []
 @export var tutorials_debug : Array[ObgTutorialStage] = []
+@export var tutorial_hide_after_x_reloads := 2
+@export var tutorial_hide_after_x_plays := 12
 @export var tutorial_delay := 6.0 # seconds before next tutorial appears
 @export var tutorial_delay_remove := 12.0 # seconds before that tutorial fades away again
 @export var tutorial_scale := 1.0
-@export var tutorial_heading_font_size : int = 16
-@export var tutorial_content_font_size : int = 16
+@export var tutorial_heading_font_size : int = 32
+@export var tutorial_content_font_size : int = 32
 @export var tutorial_only_once := true # if so, doesn't repeat the tutorial any time you pause
 
 @export_group("UI")
 @export var tutorial_anchor := ObgScreenAnchorTool.Anchor.CENTER
-@export var pause_menu_anchor := ObgScreenAnchorTool.Anchor.BOTTOM
+@export var settings_panel_size := Vector2(1100.0, 700.0)
 @export var ui_overlay_alpha := 0.25
+
+@export_subgroup("Pause & GameOver Menu")
+@export var pause_menu_width := 512.0
+@export var pause_menu_anchor := ObgScreenAnchorTool.Anchor.BOTTOM
+@export var emoji_good := preload("res://one-button-framework/theme/emojis/smiley-happy.png")
+@export var emoji_bad := preload("res://one-button-framework/theme/emojis/smiley-sad.png")
 
 @export_subgroup("Button Instructions")
 @export var button_instructions_anchor := ObgScreenAnchorTool.Anchor.TOP
-@export var button_instructions_icon_size : int = 24
-@export var button_instructions_font_size : int = 14
+@export var button_instructions_icon_size : int = 42
+@export var button_instructions_font_size : int = 19
 @export var button_instructions_panel := false
+@export var button_instruction_width := 192.0
 
 @export_subgroup("Button Visualizer")
 @export var button_visualizer_scene := preload("res://one-button-framework/parts/button_visualizer/button_visualizer.tscn")
