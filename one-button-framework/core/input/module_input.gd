@@ -23,7 +23,7 @@ signal released(time_held:float)
 signal quick_pressed()
 signal held(time_held:float)
 signal hold_started()
-signal hold_ended()
+signal hold_ended(time_held:float)
 
 signal visualizers_refreshed()
 
@@ -87,8 +87,13 @@ func create_touch_area() -> void:
 	touch_area.set_button(button)
 	touch_area.set_color(player_data.get_color_for(entity))
 	
-	var area_layer = player_data.touch_area_layer
-	area_layer.add_area(touch_area)
+	_show_touch_area(touch_area)
+	
+# State provides the layer; if its _ready() comes later than the player, wait for the end of the frame
+func _show_touch_area(area:ObgInputTouchArea, wait := true) -> void:
+	var layer = player_data.touch_area_layer
+	if layer: layer.add_area(area)
+	elif wait: _show_touch_area.call_deferred(area, false)
 
 func clear_touch_area() -> void:
 	if not touch_area: return

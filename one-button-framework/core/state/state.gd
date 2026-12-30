@@ -26,12 +26,15 @@ var state := GameState.PREGAME
 signal game_started()
 signal game_finished()
 
+func _enter_tree() -> void:
+	# before any _ready(), so your scripts can use the state data whatever the node order
+	state_data.reset()
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	
 	player_data.touch_area_layer = touch_areas
 	
-	state_data.reset()
 	state_data.objective_registered.connect(_on_objective_registered)
 	state_data.request_paused_state.connect(set_paused)
 	OneButton.input.set_active(true)

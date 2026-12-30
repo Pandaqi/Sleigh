@@ -10,6 +10,7 @@ class_name ObgPlayerSpawner
 @export var container : Node
 @export var clear_input_on_reload := false
 
+signal player_added(player:ObgPlayerSystem)
 signal player_add_requested(btn:ObgInputButton)
 signal player_remove_requested(btn:ObgInputButton)
 
@@ -62,6 +63,7 @@ func place_player(btn:ObgInputButton) -> void:
 		p.get_node("ModuleStatus").revive()
 	
 	p.revived.emit(p)
+	player_added.emit(p)
 
 func remove_player(btn:ObgInputButton) -> void:
 	get_viewport().set_input_as_handled()

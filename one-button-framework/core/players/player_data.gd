@@ -14,7 +14,8 @@ func reset(colors:Array[Color]) -> void:
 	players = []
 	colors_available = colors.duplicate()
 	colors_used = []
-	touch_area_layer = null
+	# State may have set the layer of this scene already
+	if not (is_instance_valid(touch_area_layer) and touch_area_layer.is_inside_tree()): touch_area_layer = null
 	reset_finished.emit()
 
 func add_player(p:ObgPlayerSystem) -> void:
