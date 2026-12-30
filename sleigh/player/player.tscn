@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cbh8pskekcq4r" path="res://one-button-framework/core/input/module_input.gd" id="2_404ue"]
 [ext_resource type="Script" uid="uid://d4chto4chxfgq" path="res://sleigh/player/module_arrows.gd" id="3_otgld"]
 
-[node name="Player" type="Node" unique_id=1978620066 node_paths=PackedStringArray("module_arrows", "module_input")]
+[node name="Player" type="Node2D" unique_id=1978620066 node_paths=PackedStringArray("module_arrows", "module_input")]
 script = ExtResource("1_teowl")
 module_arrows = NodePath("ModuleArrows")
 module_input = NodePath("ModuleInput")
